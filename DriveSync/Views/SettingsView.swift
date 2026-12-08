@@ -264,12 +264,26 @@ struct SettingsView: View {
                         config: config
                     )
             }
+            saveSuccessMessage =
+                "DriveSync settings were updated successfully."
+
+            if draft.sourcePath != savedDraft.sourcePath ||
+               draft.destinationPath != savedDraft.destinationPath {
+                // Same one-shot access check Setup uses. A failed check
+                // must not roll back settings that were already applied.
+                try? serviceController.requestAccessCheck()
+
+                serviceController.scheduleAccessProbeCleanup(
+                    destinationPath: draft.destinationPath
+                )
+
+                saveSuccessMessage +=
+                    "\n\nmacOS may ask you to allow DriveSync access to the new location. Choose Allow so automatic syncs can run without prompting."
+            }
 
             self.savedDraft = draft
 
             saveError = nil
-            saveSuccessMessage =
-                "DriveSync settings were updated successfully."
             showingSaveSuccess = true
 
         } catch {

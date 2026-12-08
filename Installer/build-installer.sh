@@ -151,7 +151,7 @@ rm -f "$PACKAGE_PATH"
     --scripts "$INSTALLER_DIR/scripts" \
     --ownership recommended \
     --identifier "com.drivesync.app.pkg" \
-    --version "1.0" \
+    --version "1.0.0" \
     --install-location "/" \
     "$PACKAGE_PATH"
 

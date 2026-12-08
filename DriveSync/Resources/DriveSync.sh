@@ -413,6 +413,12 @@ if [ -f "$ACCESS_FLAG" ]; then
         exit "$ACCESS_STATUS"
     fi
 
+    # Read the destination listing so macOS prompts for read access too.
+    if ! "$RSYNC_BIN" --list-only "$DEST/" > /dev/null 2>> "$LOG_FILE"; then
+        echo "$(date): Destination is not readable." >> "$LOG_FILE"
+        exit 1
+    fi
+
     # Confirm the destination is writable using the bundled rsync.
     PROBE_DIR="$STATE_DIR/probe-$$"
     PROBE_NAME=".drivesync-access-probe"
